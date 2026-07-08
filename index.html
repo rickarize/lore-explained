@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Lore: Memory by Agents, for Agents</title>
+<style>
+  :root {
+    --paper: #FBFAF6;
+    --ink: #22262D;
+    --muted: #626B77;
+    --faint: #8A93A0;
+    --line: #E4E0D6;
+    --accent: #35538F;
+    --accent-soft: #E9EDF6;
+    --card: #F4F2EB;
+    --code-bg: #F0EEE6;
+    --hard: #99392C;
+    --hard-bg: #F5E7E4;
+    --soft: #9A7220;
+    --soft-bg: #F5EDDC;
+    --ok: #3E7A52;
+    --ok-bg: #E5F0E8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16191F;
+      --ink: #E4E1D9;
+      --muted: #9AA3AF;
+      --faint: #6E7885;
+      --line: #2C313B;
+      --accent: #93ADE3;
+      --accent-soft: #222B3D;
+      --card: #1C2028;
+      --code-bg: #1B1F27;
+      --hard: #D97F70;
+      --hard-bg: #382220;
+      --soft: #D0A24A;
+      --soft-bg: #352C18;
+      --ok: #7CB98F;
+      --ok-bg: #1E3126;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #16191F;
+    --ink: #E4E1D9;
+    --muted: #9AA3AF;
+    --faint: #6E7885;
+    --line: #2C313B;
+    --accent: #93ADE3;
+    --accent-soft: #222B3D;
+    --card: #1C2028;
+    --code-bg: #1B1F27;
+    --hard: #D97F70;
+    --hard-bg: #382220;
+    --soft: #D0A24A;
+    --soft-bg: #352C18;
+    --ok: #7CB98F;
+    --ok-bg: #1E3126;
+  }
+  :root[data-theme="light"] {
+    --paper: #FBFAF6;
+    --ink: #22262D;
+    --muted: #626B77;
+    --faint: #8A93A0;
+    --line: #E4E0D6;
+    --accent: #35538F;
+    --accent-soft: #E9EDF6;
+    --card: #F4F2EB;
+    --code-bg: #F0EEE6;
+    --hard: #99392C;
+    --hard-bg: #F5E7E4;
+    --soft: #9A7220;
+    --soft-bg: #F5EDDC;
+    --ok: #3E7A52;
+    --ok-bg: #E5F0E8;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Charter, 'Iowan Old Style', 'Palatino Nova', Palatino, Georgia, serif;
+    font-size: 17.5px;
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono, code, pre, kbd {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  }
+
+  /* ---------- masthead ---------- */
+  header.masthead {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.4rem 1.5rem;
+  }
+  .eyebrow {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1.1rem;
+  }
+  h1.series-title {
+    font-size: clamp(2.1rem, 5.5vw, 3.1rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  .dek {
+    font-size: 1.16rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 40rem;
+    margin: 0 0 0.5rem;
+  }
+  .byline {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+    margin-top: 1.4rem;
+  }
+
+  /* ---------- part nav ---------- */
+  nav.partnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 2rem;
+  }
+  nav.partnav .rail {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.4rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+  nav.partnav button {
+    appearance: none;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.72rem 0.65rem 0.6rem;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  nav.partnav button:hover { color: var(--ink); }
+  nav.partnav button[aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  nav.partnav button:focus-visible,
+  button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- article ---------- */
+  main { padding-bottom: 6rem; }
+  section.part { display: none; }
+  section.part.active { display: block; }
+  .prose {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.4rem;
+  }
+  .part-head { padding-top: 3.2rem; }
+  .part-label {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.9rem;
+  }
+  h2.part-title {
+    font-size: clamp(1.7rem, 4.5vw, 2.35rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    margin: 0 0 0.8rem;
+    text-wrap: balance;
+  }
+  .part-dek {
+    font-size: 1.08rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin: 0 0 2.4rem;
+  }
+  h3 {
+    font-size: 1.28rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 2.6rem 0 0.8rem;
+    letter-spacing: -0.008em;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 1.15rem; }
+  ul, ol { margin: 0 0 1.15rem; padding-left: 1.4rem; }
+  li { margin-bottom: 0.45rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  strong { font-weight: 700; }
+  hr.sep {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.6rem auto;
+    max-width: 46rem;
+  }
+
+  code {
+    font-size: 0.82em;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.08em 0.32em;
+    white-space: nowrap;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1rem 1.15rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin: 0 0 1.15rem;
+  }
+  pre code { background: none; border: none; padding: 0; white-space: pre; }
+
+  blockquote {
+    margin: 1.6rem 0;
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+  }
+  blockquote .attr {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: normal;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--faint);
+  }
+
+  .aside {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.05rem 1.25rem;
+    margin: 1.6rem 0;
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+  .aside .aside-label {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .aside p:last-child { margin-bottom: 0; }
+
+  /* ---------- figures / instruments ---------- */
+  .instrument {
+    max-width: 56rem;
+    margin: 2.4rem auto;
+    padding: 0 1.4rem;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+  .panel-label {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.35rem;
+  }
+  .panel-caption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0.9rem 0 0;
+    line-height: 1.55;
+  }
+
+  /* chips */
+  .chip {
+    display: inline-block;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .chip.hard { color: var(--hard); background: var(--hard-bg); border-color: color-mix(in srgb, var(--hard) 40%, transparent); }
+  .chip.soft { color: var(--soft); background: var(--soft-bg); border-color: color-mix(in srgb, var(--soft) 40%, transparent); }
+  .chip.ok   { color: var(--ok);   background: var(--ok-bg);   border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+  .chip.plain{ color: var(--muted); background: var(--code-bg); border-color: var(--line); }
+
+  /* ---------- entry anatomy ---------- */
+  .anatomy pre { margin: 0; font-size: 0.76rem; }
+  .anatomy .tok {
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0 2px;
+    background: var(--accent-soft);
+    border-bottom: 1px dashed var(--accent);
+  }
+  .anatomy .tok:hover, .anatomy .tok.on {
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .anatomy-note {
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    min-height: 4.6rem;
+  }
+  .anatomy-note .nt {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- loop diagram ---------- */
+  .loop-wrap { overflow-x: auto; padding-bottom: 0.4rem; }
+  .loop {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 700px;
+  }
+  .loop .node {
+    flex: 1;
+    appearance: none;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.7rem 0.6rem;
+    text-align: center;
+    cursor: pointer;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    color: var(--ink);
+  }
+  .loop .node .nn { font-size: 0.72rem; font-weight: 700; display: block; letter-spacing: 0.03em; }
+  .loop .node .ns { font-size: 0.62rem; color: var(--muted); display: block; margin-top: 0.25rem; line-height: 1.4; }
+  .loop .node:hover { border-color: var(--accent); }
+  .loop .node.on { border-color: var(--accent); background: var(--accent-soft); }
+  .loop .arrow {
+    align-self: center;
+    color: var(--faint);
+    padding: 0 0.35rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+    flex: none;
+  }
+  .loop-return {
+    min-width: 700px;
+    text-align: center;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.66rem;
+    color: var(--faint);
+    letter-spacing: 0.06em;
+    border: 1px dashed var(--line);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    margin: 0.4rem 0 0;
+    padding: 0.45rem 0;
+  }
+  .loop-detail {
+    margin-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    min-height: 7rem;
+  }
+  .loop-detail .ld-title {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .loop-detail .rw {
+    display: block;
+    margin-top: 0.55rem;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ---------- budget bar ---------- */
+  .budget-bar {
+    display: flex;
+    height: 2.1rem;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin: 0.8rem 0 0.6rem;
+  }
+  .budget-bar .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .blegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    color: var(--muted);
+  }
+  .blegend .sw {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 2px;
+    margin-right: 0.35rem;
+    vertical-align: -1px;
+  }
+
+  /* ---------- trust playground ---------- */
+  .trust-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .trust-controls button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.68rem;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.45;
+  }
+  .trust-controls button:hover { border-color: var(--accent); }
+  .trust-controls button .w { color: var(--muted); display: block; font-size: 0.62rem; }
+  .trust-controls button.neg .w { color: var(--hard); }
+  .trust-controls button.pos .w { color: var(--ok); }
+  .trust-readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    align-items: baseline;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    margin-bottom: 0.75rem;
+  }
+  .trust-readout .big {
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .trust-readout .lbl { font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; }
+  .trust-gauge {
+    position: relative;
+    height: 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: linear-gradient(to right, var(--hard-bg), var(--code-bg) 50%, var(--ok-bg));
+    margin: 0.4rem 0 0.3rem;
+  }
+  .trust-gauge .needle {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    left: 50%;
+    transition: left 200ms ease;
+  }
+  .trust-gauge-scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    color: var(--faint);
+    margin-bottom: 0.9rem;
+  }
+  .trust-log {
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    color: var(--muted);
+    line-height: 1.8;
+    min-height: 1.4rem;
+  }
+  .trust-actions { margin-top: 0.6rem; }
+  .trust-actions button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: none;
+    color: var(--muted);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    cursor: pointer;
+  }
+  .trust-actions button:hover { color: var(--ink); border-color: var(--accent); }
+
+  /* ---------- tables ---------- */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; line-height: 1.5; }
+  th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--code-bg);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+  td.rowhead { font-weight: 700; white-space: nowrap; }
+  td .fn { display: block; font-family: ui-monospace, monospace; font-size: 0.66rem; color: var(--faint); margin-top: 0.2rem; }
+
+  .filters { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+  .filters button {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 0.28rem 0.85rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* ---------- part footer nav ---------- */
+  .part-footer {
+    max-width: 46rem;
+    margin: 3.5rem auto 0;
+    padding: 1.4rem 1.4rem 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .part-footer a {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--accent);
+    max-width: 48%;
+  }
+  .part-footer a span { display: block; color: var(--faint); font-size: 0.62rem; margin-bottom: 0.2rem; }
+  .part-footer a.next { text-align: right; margin-left: auto; }
+  .kbd-hint {
+    text-align: center;
+    font-family: ui-monospace, monospace;
+    font-size: 0.62rem;
+    color: var(--faint);
+    margin-top: 2rem;
+  }
+  kbd {
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    font-size: 0.85em;
+    background: var(--code-bg);
+  }
+</style>
+
+<header class="masthead">
+  <p class="eyebrow">A field guide in five parts</p>
+  <h1 class="series-title">Lore: Memory by Agents, for&nbsp;Agents</h1>
+  <p class="dek">A coding agent wakes up new every session. Lore is one answer to that — a per-project knowledge store that treats memory as falsifiable claims, wires itself into the agent harness with hooks and ledgers, and audits its own advice. This series explains how it works, what's actually novel, and what remains unsolved.</p>
+  <p class="byline">SOURCE: ~/dev/lore · 222 commits, Feb–Jul 2026 · read against the code, not the README</p>
+</header>
+
+<nav class="partnav" aria-label="Series parts">
+  <div class="rail" role="tablist">
+    <button role="tab" data-part="1" aria-selected="true">I · The Amnesiac Machine</button>
+    <button role="tab" data-part="2" aria-selected="false">II · The Harness</button>
+    <button role="tab" data-part="3" aria-selected="false">III · Trust, but Verify</button>
+    <button role="tab" data-part="4" aria-selected="false">IV · Is Any of This New?</button>
+    <button role="tab" data-part="5" aria-selected="false">V · What Could Be Better</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= PART I ================= -->
+<section class="part active" id="part-1">
+  <div class="prose part-head">
+    <p class="part-label">Part I</p>
+    <h2 class="part-title">The Amnesiac Machine</h2>
+    <p class="part-dek">Why coding agents forget everything, why the standard fix doesn't scale, and the one design commitment from which everything else in lore follows.</p>
+
+    <p>Here is a thing that happens if you use a coding agent seriously. On Monday it spends forty minutes discovering that your test suite deadlocks unless a certain environment variable is set, that the ORM silently swallows a class of constraint violations, and that the team never uses barrel imports. On Tuesday it discovers all three again. The model is brilliant and the process is Sisyphean: every session starts from the same blank slate, and everything learned in between evaporates when the context window closes.</p>
+
+    <p>The industry's standard fix is the instructions file — <code>CLAUDE.md</code>, <code>AGENTS.md</code>, Cursor rules. You (or the agent) write down the important stuff, and the harness pastes the whole file into context at the start of every session. This works, for a while. Then three failure modes arrive roughly in order. First, the file grows until it costs real context and adherence visibly degrades — models attend poorly to line 340 of a rules file. Second, nothing distinguishes true entries from stale ones; the file says the build takes one command and it's been a different command since March. Third, and most fundamental: everything loads always. There is no notion of <em>relevance</em>, so a note about the deploy pipeline taxes every session including the ones that only touch CSS.</p>
+
+    <p>Lore is a response to all three, built by someone who evidently decided that if memory is worth having, it's worth engineering — and that most of the engineering isn't storage. It's a per-project knowledge store plus what its README calls a "multi-agent protocol layer" that rides on top of a coding harness (Claude Code as the reference; OpenCode and Codex CLI as ports). The pitch, from its own protocol text, is one sentence:</p>
+
+    <blockquote>Lore is memory by agents, for agents: each cycle records what it found so the next starts there, not from scratch.
+      <span class="attr">claude-md/05-system-frame.md</span>
+    </blockquote>
+
+    <p>The interesting part is the sentence that follows it. You — the agent reading it — are told you have <em>no standing reason to trust any of this</em>, and are invited to check. That's not rhetorical flourish; it's the system's load-bearing design commitment, and it's worth dwelling on before touching any machinery.</p>
+
+    <h3>Memory as falsifiable claims</h3>
+
+    <p>Most agent-memory systems store <em>notes</em>: summaries, extracted facts, embeddings of things that seemed important at the time. Lore stores <em>claims</em> — and a claim, in lore's ontology, is something that carries enough metadata that a later agent (or script) can check whether it's still true. Every knowledge entry is a small markdown file with the insight in prose and a machine-readable footer recording, among other things: who produced it (a worker? a researcher? during which protocol step?), the git branch and commit it was observed at, a confidence level, a scale label, and a status. Claims produced during structured work go further and carry a <strong>falsifier</strong> — the concrete condition under which the claim should be considered dead — plus a file, line range, and an exact source snippet with a normalized hash, so drift can be detected mechanically when the underlying code changes.</p>
+
+    <p>This is the move everything else follows from. If memory is a pile of notes, the only maintenance operation is "reread and prune," which nobody does. If memory is a set of checkable claims, you can build machinery: staleness sweeps, contradiction detection, trust scores that respond to verification events, and an audit loop that punishes memory for being wrong. Lore builds all of it.</p>
+
+    <div class="aside">
+      <span class="aside-label">Terminology</span>
+      <p>The <strong>harness</strong> is the host coding agent — Claude Code, OpenCode, Codex CLI. Lore is not a harness; it's a parasite (in the ecological, non-pejorative sense) that installs hooks, skills, and instructions into one. The <strong>knowledge store</strong> is a directory of markdown per project, at <code>~/.lore/repos/&lt;git-remote&gt;/</code>, shared across clones of the same repo. Logic (scripts, skills) lives in the lore repo; data lives in <code>~/.lore/</code>; a symlink connects them.</p>
+    </div>
+
+    <h3>Four substrates, one writer each</h3>
+
+    <p>Persistent state is divided into four substrates, and each has exactly one sanctioned writer — a rule the codebase calls the <em>sole-writer invariant</em> and takes seriously enough to enforce in code (Part III):</p>
+
+    <ul>
+      <li><strong>Knowledge</strong> — the durable insights, filed into category directories: <code>principles/</code>, <code>architecture/</code>, <code>conventions/</code>, <code>gotchas/</code>, <code>workflows/</code>, <code>abstractions/</code>, <code>domains/</code>. One file per entry. Written only through <code>lore capture</code>.</li>
+      <li><strong>Work items</strong> — <code>_work/&lt;slug&gt;/</code> directories holding plans, notes, task lists, and evidence logs for in-flight efforts. Written through <code>lore work</code> verbs.</li>
+      <li><strong>Threads</strong> — <code>_threads/</code>, conversational memory: evolving preferences and discussion context that isn't a fact about the code.</li>
+      <li><strong>Scorecards</strong> — <code>_scorecards/rows.jsonl</code>, append-only telemetry about how well the system itself performed. Written only through one shell script, and — critically — <em>never</em> shown to working agents.</li>
+    </ul>
+
+    <p>The separation matters because each substrate has a different truth model. Knowledge claims can be falsified against code. Work items are plans, which are neither true nor false. Threads are preferences, which only the human can contradict. And scorecards are measurements, which must be protected from the thing being measured — a distinction most memory systems never draw, and the subject of Part III.</p>
+
+    <h3>The capture gate: writing less on purpose</h3>
+
+    <p>The failure mode of automatic memory is pollution. Systems that summarize every session accumulate confident garbage, and retrieval then serves the garbage back with the same authority as the good stuff. Lore's counter is an aggressively conservative write policy called the <strong>4-condition gate</strong>. An insight is captured only if it is all four of:</p>
+
+    <ol>
+      <li><strong>Reusable</strong> — applicable beyond the current task;</li>
+      <li><strong>Non-obvious</strong> — a future agent wouldn't re-derive it from files it already loads (the README, the instructions file, the code itself);</li>
+      <li><strong>Stable</strong> — unlikely to change soon;</li>
+      <li><strong>High confidence</strong> — verified by looking, not speculated.</li>
+    </ol>
+
+    <p>The stated target is one to three captures per <em>substantial</em> session. That's a striking number if you're used to systems that write dozens of memories per conversation. The bet is that memory quality compounds and memory noise compounds faster — and that a store of two hundred verified, non-obvious claims beats a store of five thousand auto-extracted ones. (Whether the gate can be <em>enforced</em>, as opposed to requested, is a genuinely hard problem we'll return to.)</p>
+
+    <h3>Scale: the altitude problem</h3>
+
+    <p>The most idiosyncratic idea in lore's retrieval design is that every entry and every query declares an <strong>altitude</strong>. Entries are labeled with one of four scales — <code>implementation</code>, <code>subsystem</code>, <code>architecture</code>, <code>abstract</code> — and <code>lore search</code> refuses to run unless the caller declares which scale set it wants. Not defaults-to-everything; refuses. The protocol text is blunt about why:</p>
+
+    <blockquote>Off-altitude content is harmful, not just useless. Implementation details when designing architecture push toward over-specification; architectural philosophy when fixing a bug makes you over-think a one-line change.
+      <span class="attr">claude-md/20-retrieval-protocol.md</span>
+    </blockquote>
+
+    <p>This treats a real and under-discussed failure of RAG-for-agents. Relevance scoring answers "is this about the same topic?" but not "is this at the altitude the current task needs?" A grand design principle and a line-level gotcha can both match the query "authentication," and injecting the wrong one doesn't merely waste tokens — it biases the work. Forcing the agent to declare altitude before retrieving is a small, cheap intervention against a bias (grab all plausibly-relevant context, just in case) that the protocol names explicitly: "'Just in case' is recall-bias asking."</p>
+
+    <h3>Anatomy of an entry</h3>
+
+    <p>Here's what a captured entry actually looks like on disk — a real-shaped example with every provenance field present. Click the highlighted tokens to see what each one is for.</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel anatomy" id="anatomy">
+      <p class="panel-label">Instrument · knowledge entry, annotated</p>
+<pre><code># Test suite deadlocks without PG_POOL_MAX
+
+Integration tests hang (not fail) when PG_POOL_MAX is unset, because the
+fixture factory opens one connection per parametrized case and the default
+pool of 5 exhausts silently. Set PG_POOL_MAX=20 in any test invocation.
+
+**Example:** `PG_POOL_MAX=20 pytest tests/integration -x`
+
+&lt;!-- <span class="tok" data-n="learned">learned: 2026-06-14</span> | <span class="tok" data-n="conf">confidence: high</span> | <span class="tok" data-n="src">source: implement</span> |
+<span class="tok" data-n="files">related_files: tests/conftest.py</span> | <span class="tok" data-n="role">producer_role: worker</span> |
+<span class="tok" data-n="slot">protocol_slot: implement.task</span> | <span class="tok" data-n="tv">template_version: 3f9c02ab54de</span> |
+<span class="tok" data-n="scale">scale: subsystem,implementation</span> | <span class="tok" data-n="branch">captured_at_branch: main</span> |
+<span class="tok" data-n="sha">captured_at_sha: 27a4ecc</span> | <span class="tok" data-n="status">status: current</span> --&gt;</code></pre>
+      <div class="anatomy-note" id="anatomy-note">
+        <span class="nt">click a field</span>
+        Every entry is one markdown file: a title, the claim in prose, and a single-line machine-readable footer. The footer is what turns a note into a claim — it's the surface that staleness sweeps, trust scoring, and drift detection operate on.
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Two details are more thoughtful than they look. Omitted fields are dropped from the footer entirely — except the branch/commit trio, which is always written, even as the literal string <code>"null"</code>, so that later reconciliation can distinguish "this field didn't exist when the entry was written" from "it existed and resolved to nothing." And the falsifier, though validated at capture time, is deliberately <em>not</em> persisted in this footer (its home is a separate evidence row) because a falsifier containing a pipe character would corrupt the <code>|</code>-delimited parser. Someone debugged that.</p>
+
+    <p>So the core ideas, in one breath: memory is a set of provenance-carrying, falsifiable claims, written sparingly through a gate, filed at a declared altitude, and separated into substrates with one writer each — all so that the machinery in the rest of this series has something it can actually audit. Part II covers that machinery: what physically happens when a session starts, how retrieval works, and the four-skill loop that turns work into evidence and evidence into better instructions.</p>
+  </div>
+</section>
+
+<!-- ================= PART II ================= -->
+<section class="part" id="part-2">
+  <div class="prose part-head">
+    <p class="part-label">Part II</p>
+    <h2 class="part-title">The Harness</h2>
+    <p class="part-dek">What lore physically consists of — hooks, a CLI, skills, agent roles, and adapters — and the audit loop that connects them.</p>
+
+    <p>Strip the ideas away and lore is a surprisingly large pile of very unfashionable technology: 258 shell scripts, 41 Python scripts, a 2,212-line bash CLI dispatcher with about sixty verbs, 25 skill definitions, 13 agent role prompts, and a 62,000-line Go terminal dashboard. There is no server, no daemon, no database beyond SQLite, and no queue beyond files renamed atomically in directories. Every layer communicates with every other layer by reading and writing files. This is a deliberate architectural stance — the coordination docs state flatly that vertical arrows in the diagram are "reads and writes, not calls" — and it buys crash-tolerance, inspectability, and multi-harness portability at the price of some process-spawn overhead.</p>
+
+    <p>The pieces sort into five groups.</p>
+
+    <h3>1. Hooks: the involuntary layer</h3>
+
+    <p>Hooks are the part of lore the agent doesn't choose to run. The installer writes entries into the harness's settings so that at <strong>session start</strong>, a chain of seven scripts fires: reindex the store if stale, mine the <em>previous</em> session for retrieval misses (more on this in Part III), assess the previous session's knowledge deliveries, then load knowledge, work items, and threads into the opening context, and extract a session digest. At <strong>pre-compaction</strong> and session end, a reminder nudges the agent to persist anything ephemeral. Two more hooks are enforcement rather than convenience — a write-guard and a completion-report validator — and they get their own treatment in Part III.</p>
+
+    <p>The interesting engineering is in what the session-start loader does with its budget. It gets 8,000 characters and about six seconds, and inside that it runs a strict priority scheme:</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel">
+      <p class="panel-label">Instrument · session-start injection, 8,000-char budget</p>
+      <div class="budget-bar" id="budget-bar" aria-hidden="true"></div>
+      <div class="blegend" id="budget-legend"></div>
+      <p class="panel-caption">Priority order in <code>load-knowledge.sh</code>. Signals (pending captures, inbox counts) come first; a compact category index always ships and is deliberately <em>not</em> charged against the budget; backlinks named by the current git branch's work item are resolved to full text; whatever budget remains goes to a relevance search whose results degrade from full entries to titles-only. If the time budget runs out first, the search is skipped with a visible <code>[budget]</code> notice — degrade loud, never silent.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>That last clause is a small design signature worth noticing. An earlier version of lore had hooks timing out at five seconds, and a hook that times out in Claude Code kills its payload <em>silently</em> — sessions were starting with zero knowledge and nobody could tell. The fix (raise the timeout, and make every internal degradation print a notice) is recorded in a code comment like a scar. A system whose whole premise is "context injection you can rely on" has to treat silent degradation as its worst enemy, and lore consistently does.</p>
+
+    <h3>2. The CLI: sixty verbs over two search engines</h3>
+
+    <p>The <code>lore</code> CLI is the interface both humans and agents use. Most verbs are thin dispatch to a script, and the scripts that matter most are the retrieval stack. The core searcher is <strong>SQLite FTS5 with BM25 ranking and Porter stemming</strong> — lexical, not embeddings. On top of raw BM25 sit three refinements: a 2× boost for knowledge entries over work-item text; a multiplier folded from each entry's <em>trust score</em> (Part III), so that verified entries outrank contradicted ones at equal lexical relevance; and an optional composite rerank blending BM25 (0.45), recency (0.25), TF-IDF cosine similarity (0.15), and structural importance (0.10). An embedding mode exists — MiniLM vectors cached by content hash — but it's off by default and lazily imported. For a store measured in hundreds of entries, this is probably the right call: BM25 over titled, well-written markdown is hard to beat, and it's fast, deterministic, and dependency-free. It will become the wrong call if stores grow past a few thousand entries; we'll get there in Part V.</p>
+
+    <p>Two retrieval verbs matter. <code>lore search</code> returns a ranked list of snippets — discovery. <code>lore prefetch</code> returns a paste-ready <em>context block</em>: full section content resolved for each hit, deduplicated, budget-degraded (full → snippet → backlink-only), annotated with staleness warnings, and always accompanied by a side-channel of user preferences. Prefetch is what gets embedded in subagent prompts; its output is explicitly framed to the receiving agent as "candidates, not answers."</p>
+
+    <h3>3. Skills: the ceremony layer</h3>
+
+    <p>Skills are markdown protocols the agent executes — and lore's are not small. <code>/spec</code> is 690 lines, <code>/implement</code> 588, <code>/retro</code> 852. They encode a full development ceremony:</p>
+
+    <ul>
+      <li><strong><code>/spec</code></strong> — turns a work item into a plan. In full mode the lead composes an investigation plan (with a user approval gate), then spawns up to four read-only <em>researcher</em> agents, each seeded with a prefetched knowledge block. Researchers return structured <strong>assertions</strong> — claim, file, line range, falsifier, significance — which flow into the plan and into an evidence log.</li>
+      <li><strong><code>/implement</code></strong> — executes the plan with up to four <em>worker</em> agents. Every task line in the plan must name a deliverable, the files it owns, and a judgment-class marker (<code>mechanical | standard | judgment-dense</code>) that routes it to a different model tier. Workers emit file-anchored evidence rows <em>during</em> the work and end with a structured completion report; a lead-side loop dispatches newly unblocked tasks in batches.</li>
+      <li><strong><code>/retro</code></strong> — after a cycle, reads the evidence bundle and scores how the <em>system</em> (not the code) performed: was delivered knowledge used? harmful? missing? Its headline output is a non-compensatory pass/weak/fail verdict per prompt-template version.</li>
+      <li><strong><code>/evolve</code></strong> — the only path by which those verdicts become edits to the skill and agent templates themselves. Heavily gated; Part III.</li>
+    </ul>
+
+    <p>Around these sit the memory-facing skills (<code>/remember</code>, <code>/memory</code>, <code>/work</code>), a PR-review family with eight specialized lenses, and <code>/coordinate</code>, which drives whole features across multiple protocol sessions. Together they form a loop — and the loop, not any single skill, is the actual product:</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel">
+      <p class="panel-label">Instrument · the audit loop — click a stage</p>
+      <div class="loop-wrap">
+        <div class="loop" id="loop"></div>
+        <div class="loop-return">▲ ······· /evolve edits the skill &amp; agent templates that produce the next cycle's work ······· ▲</div>
+      </div>
+      <div class="loop-detail" id="loop-detail">
+        <span class="ld-title">select a stage</span>
+        Each stage reads artifacts the previous stage committed to disk and writes artifacts the next stage will read. No stage calls another; the filesystem is the interface. That's what makes the loop auditable — every hand-off survives as a file you can inspect after the fact.
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>4. Agent roles: a cast of thirteen</h3>
+
+    <p>The <code>agents/</code> directory defines the dramatis personae: <em>workers</em> (implement one task), <em>researchers</em> (read-only investigation), <em>advisors</em> (persistent domain experts workers can consult mid-task, via a formal consultation protocol with turn boundaries), <em>chaperones</em> (cheap agents that shepherd work dispatched to a different harness, like Codex, and relay the bill), plus a back-office of judges and janitors: three <em>correctness gates</em> (one each for assertions, contradictions, omissions), a <em>curator</em>, a <em>reverse auditor</em>, a <em>classifier</em>, a <em>structure analyst</em>, and a <em>crossref scout</em>. The judges are the settlement pipeline — the machinery that decides whether a worker's captured claim graduates into the shared knowledge commons — and they are calibrated before their verdicts are allowed to mutate anything, which is exactly the kind of sentence that shouldn't make sense for a markdown note-taking system and does here.</p>
+
+    <h3>5. Adapters: capability cells, not framework names</h3>
+
+    <p>The final layer is what makes lore portable. Nothing in lore branches on "is this Claude Code?" Instead, <code>adapters/capabilities.json</code> declares ~15 capabilities per harness — hooks, subagents, team messaging, transcript access, model routing, completion enforcement — each at one of four levels (<code>full / partial / fallback / none</code>), and each backed by a dated evidence citation in a companion file. Skills declare what they require; when a harness falls below the requirement, the skill degrades along a documented ladder rather than breaking. The clearest example: completion-report enforcement is <code>native_blocking</code> on Claude Code (a hook can reject a bad report before the agent resumes), degrades to <code>lead_validator</code> on OpenCode and Codex (the lead checks post-hoc), and if neither is available the team skills simply refuse to run. On a harness with no subagents at all, <code>/spec</code> quietly collapses into its single-agent short mode.</p>
+
+    <p>This is the same discipline as the knowledge entries pointed inward: even claims about <em>what the host platform can do</em> carry provenance and dated evidence. It's also, incidentally, the most reusable idea in the codebase for anyone building multi-harness tooling of any kind.</p>
+
+    <div class="aside">
+      <span class="aside-label">What "harness" means here, precisely</span>
+      <p>The question "what does the harness consist of?" has a two-level answer. The <em>host</em> harness supplies primitives: a context window, tools, hooks, subagent spawning, settings. Lore then assembles those primitives into a second-order harness — involuntary context injection (hooks), a shared filesystem substrate (the store), enforced report shapes (validators), and a measurement loop (scorecards → retro → evolve). The host harness runs an agent; lore's harness runs a <em>process</em> across many agents and many sessions.</p>
+    </div>
+
+    <p>Part III turns to the question all of this begs. The skills are hundreds of lines of instructions. The gates are conditions written in prose. The model can ignore prose. What actually makes any of this <em>happen</em>?</p>
+  </div>
+</section>
+
+<!-- ================= PART III ================= -->
+<section class="part" id="part-3">
+  <div class="prose part-head">
+    <p class="part-label">Part III</p>
+    <h2 class="part-title">Trust, but Verify</h2>
+    <p class="part-dek">LLMs ignore instructions. Lore's answer is a thin layer of hard blocks at write-time chokepoints, a wide layer of soft protocol, a measurement substrate the agents can never see — and one cautionary tale about enforcement that got deleted.</p>
+
+    <p>Every agent-protocol system faces the same embarrassing question: you wrote eight hundred lines of beautiful procedure, and the model is a stochastic process that read them once, quickly. What ensures compliance? There are only three honest answers. You can <strong>plead</strong> (put it in the prompt and hope), you can <strong>block</strong> (make the harness mechanically reject non-compliant actions), or you can <strong>measure</strong> (let violations happen, record them, and correct the system afterward). Lore uses all three, and the interesting part is <em>where it draws the lines</em>.</p>
+
+    <h3>The hard layer: block at the writer, not the prompt</h3>
+
+    <p>Lore's blocking enforcement is deliberately thin and placed almost entirely at <em>write-time chokepoints</em> — the moments where bad data would become durable. A comment in the scorecard appender states the philosophy: the writer is "the last line of defense"; anything that reaches the file unvalidated "corrupts the signal irreversibly." The inventory:</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel">
+      <p class="panel-label">Instrument · enforcement inventory — filter by kind</p>
+      <div class="filters" id="enf-filters">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="hard">Hard (blocks)</button>
+        <button aria-pressed="false" data-f="soft">Soft (reminds)</button>
+      </div>
+      <div class="tablewrap">
+        <table id="enf-table">
+          <thead>
+            <tr><th>Mechanism</th><th>Kind</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr data-k="hard"><td class="rowhead">Write guard<span class="fn">guard-work-writes.sh · PreToolUse</span></td><td><span class="chip hard">hard</span></td><td>Intercepts every <code>Write</code> tool call; if the target is a work item's <code>_meta.json</code>, returns <code>{"decision":"block"}</code> with instructions to use <code>lore work create</code>. Forces managed state through the CLI that maintains indexes.</td></tr>
+            <tr data-k="hard"><td class="rowhead">Completion-report validator<span class="fn">task-completed-capture-check.sh · TaskCompleted, exit 2</span></td><td><span class="chip hard">hard</span></td><td>When a spec/implement team member finishes, its report is schema-checked: researchers must include ≥1 structured assertion (claim + file + line range + <em>falsifier</em> + significance); workers must include observations and an explicit convention-handling section. Malformed reports are rejected before the lead ever sees them.</td></tr>
+            <tr data-k="hard"><td class="rowhead">Scorecard appender<span class="fn">scorecard-append.sh · sole writer</span></td><td><span class="chip hard">hard</span></td><td>The only sanctioned writer of <code>rows.jsonl</code>. Validates schema version, kind, calibration state, and tier enums; auditor rows claiming a score are rejected unless they carry a file/line/snippet anchor ("grounded-or-nothing"). Readers treat rows that bypassed it as corrupt and exclude them.</td></tr>
+            <tr data-k="hard"><td class="rowhead">Judge output schemas<span class="fn">scripts/judge-schemas/*.json</span></td><td><span class="chip hard">hard</span></td><td>LLM judges (reverse auditor, correctness gates) emit JSON validated against draft-07 schemas with <code>additionalProperties: false</code> — drifted or legacy fields are mechanically rejected "even when the prompt already forbids them."</td></tr>
+            <tr data-k="hard"><td class="rowhead">Review gates<span class="fn">flag / hold on work items</span></td><td><span class="chip hard">hard</span></td><td>A flagged or held work item cannot be archived until the gate is released. Comprehension gating, not approval gating — the point is that a human demonstrably looked.</td></tr>
+            <tr data-k="hard"><td class="rowhead">Evolve citation gate<span class="fn">skills/evolve · Step 5</span></td><td><span class="chip hard">hard</span></td><td>A suggestion to mutate a skill template is silently dropped unless it cites qualifying scorecard evidence, a verified contradiction, or a two-run, human-accepted failure cluster spanning ≥3 work items. Additions must carry a sunset clause (metric + threshold + horizon) or they're rejected; removals need none.</td></tr>
+            <tr data-k="hard"><td class="rowhead">Judge calibration<span class="fn">correctness gates · hard-cal</span></td><td><span class="chip hard">hard</span></td><td>Assertion and contradiction judges must pass calibration before their verdicts are permitted to drive mutations of the shared knowledge commons. A judge returning &gt;80% "unverified" is flagged as broken.</td></tr>
+            <tr data-k="soft"><td class="rowhead">Session-start loaders<span class="fn">7-hook SessionStart chain</span></td><td><span class="chip soft">soft</span></td><td>Inject knowledge, work, threads, pending-capture counts. Pure context — nothing stops the agent ignoring all of it.</td></tr>
+            <tr data-k="soft"><td class="rowhead">The 4-condition capture gate<span class="fn">/remember · prose</span></td><td><span class="chip soft">soft</span></td><td>Reusable, non-obvious, stable, high-confidence. Entirely advisory: an agent that captures junk faces no block — only downstream trust decay and curation.</td></tr>
+            <tr data-k="soft"><td class="rowhead">Commitment protocol<span class="fn">claude-md/25 · prose</span></td><td><span class="chip soft">soft</span></td><td>Anti-hedging rules for agents inside protocols ("the protocol is the answer"). Prose all the way down.</td></tr>
+            <tr data-k="soft"><td class="rowhead">Pre-compaction reminder<span class="fn">pre-compact.sh</span></td><td><span class="chip soft">soft</span></td><td>Nudges the agent to persist progress before context is compacted. A reminder, not a gate.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="panel-caption">The pattern: hard enforcement guards <em>data integrity</em> (what becomes durable); soft protocol guides <em>behavior</em> (what the agent does). Lore almost never hard-blocks behavior — with one instructive exception that no longer exists.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>The enforcement that got deleted</h3>
+
+    <p>Lore used to have more blocking. A <em>Stop hook</em> — code that runs when the agent tries to end its turn — evaluated every session for uncaptured discoveries via a novelty check, and another one blocked session end if an ephemeral plan hadn't been persisted. Both were retired, in May 2026, with their tombstones left in a docstring: <code>stop-novelty-check.py</code> retired 2026-05-06, <code>check-plan-persistence.py</code> retired 2026-05-26. The system's own instructions file still describes the Stop hook as if it exists — the protocol documentation has drifted from the code, in a system whose entire thesis is detecting drift. (We'll bank that irony for Part V.)</p>
+
+    <p>Why it was removed isn't recorded, but the shape of the lesson is easy to reconstruct, because everyone who has wired an LLM-judged blocking gate has learned it: a gate that interrupts the <em>end of every session</em> with a judgment call ("did you discover something worth capturing?") is expensive, slow, and wrong often enough to be infuriating. Blocking enforcement survives only where the check is cheap, mechanical, and nearly-always-right — a JSON schema, a path match, an enum. Judgment-shaped enforcement migrated to the third strategy instead: measurement.</p>
+
+    <h3>The measurement layer, and the anti-Goodhart architecture</h3>
+
+    <p>This is the part of lore I haven't seen anywhere else. The system continuously measures its own usefulness, and it is <em>architecturally paranoid</em> about the measurement corrupting the behavior being measured.</p>
+
+    <p>Start with the data. Every knowledge delivery — session-start injection or subagent prefetch — is recorded as a <strong>packet</strong>: an append-only JSONL row listing exactly which entries were handed to which agent, at what render tier (full / snippet / backlink), under what character budget, with each entry's live trust score at the moment of delivery. After the session ends, an assessor reads the transcript and files a verdict per packet: which delivered entries went <em>unused</em>, which were <em>harmful</em>, which needed knowledge was <em>missing</em>, and which retrievals bypassed the packet entirely. Empty deliveries must carry an <code>empty_reason</code> — the schema distinguishes "nothing relevant existed" from "the emitter broke."</p>
+
+    <p>Then the rules that keep the measurement honest, each of which exists as an explicit written invariant:</p>
+
+    <ul>
+      <li><strong>Agents never see their own scores.</strong> Scorecard and packet rows are never loaded into any agent prompt, by any skill, hook, or prefetch path. The scorecards README maintains an audited list of every code path that <em>doesn't</em> read the data. The stated reason: reputation must accumulate across template versions "without contaminating the agents it measures." An agent that knew its score would optimize the score.</li>
+      <li><strong>Incentive-hazard signals stay off the scored substrate.</strong> Retro tracks things like review-gate dwell time and rubber-stamp detection — but routes them to a journal, never to <code>rows.jsonl</code>, because (verbatim) putting them where <code>/evolve</code> could consume them "would create a scoring incentive to suppress flags." Someone thought about what happens when a self-modifying system learns that raising fewer concerns improves its metrics.</li>
+      <li><strong>One writer per file, schema-checked at the door.</strong> So that a downstream reader's filter on <code>kind == "scored"</code> is, in the README's phrase, "a reliable filter rather than a hopeful one."</li>
+      <li><strong>Unregistered provenance gets zero weight.</strong> Rows citing a prompt-template hash that was never registered are displayed but excluded from all rankings until a human fills in the registry entry.</li>
+    </ul>
+
+    <h3>Trust: a published fold, not a stored score</h3>
+
+    <p>Individual entries accumulate reputation through the <strong>trust ledger</strong> — append-only verification events written whenever an agent checks a claim against the code (held / contradicted), a mechanical check runs (pass / fail), or a judge adjudicates. Displayed trust is <em>never stored</em>; it's recomputed on demand by one published pure function over the ledger, so anyone can re-derive any score from the raw events. The fold's weights encode a specific epistemology — negative outcomes weigh exactly double their positive counterparts, because "acting on falsified knowledge costs more than re-verifying held knowledge" — and a saturating map bounds any entry's influence. Try it:</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel">
+      <p class="panel-label">Instrument · the trust fold, live — weights from trust-compute.py</p>
+      <div class="trust-controls" id="trust-controls"></div>
+      <div class="trust-readout">
+        <div><span class="lbl">signal Σ</span><span class="big" id="t-signal">—</span></div>
+        <div><span class="lbl">trust = s / (1 + |s|)</span><span class="big" id="t-trust">unobserved</span></div>
+        <div><span class="lbl">rank multiplier</span><span class="big" id="t-mult">1.00×</span></div>
+      </div>
+      <div class="trust-gauge"><div class="needle" id="t-needle"></div></div>
+      <div class="trust-gauge-scale"><span>−1 distrusted</span><span>0</span><span>+1 trusted</span></div>
+      <div class="trust-log" id="t-log">no ledger events yet — note that "no events" is <em>unobserved</em>, not zero-trust: the fold returns None and ranking treats it as neutral.</div>
+      <div class="trust-actions"><button id="t-reset">reset ledger</button></div>
+      <p class="panel-caption">Things to notice: one contradiction (−2.0) outweighs two verifications (+1.0 each) — falsification is decisive, confirmation is incremental. The saturating map means the tenth confirmation moves trust far less than the first: an entry can't buy invincibility with volume. Search then multiplies BM25 relevance by (1 + w·trust), so contradicted entries sink without being deleted. The rank-multiplier shown uses an illustrative w = 0.3.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Closing the loop: evolution under discipline</h3>
+
+    <p>All of this telemetry exists to feed <code>/evolve</code>, the step where the system edits its own prompts. This is the most dangerous capability in any self-improving system — ACE-style research calls the failure mode <em>context collapse</em>; folk wisdom calls it an agent lobotomizing its own instructions — and lore surrounds it with more ceremony than anything else in the codebase. A template edit requires cited, calibrated scorecard evidence or a failure cluster that appeared in <em>two separate retro runs</em> and was accepted by a human in between (an explicit damper: "a same-session burst of similar retros cannot self-amplify into a binding edit"). Additions expire by default — every added instruction carries a sunset clause naming the metric that would justify keeping it. And each applied edit bumps a 12-character template-version hash, which stamps every subsequent scorecard row, so the next retro can compare template versions like an A/B test. Suggest → gate → apply → measure → repeat.</p>
+
+    <p>Step back and the design has a legible shape. Hard enforcement where checks are mechanical and data becomes durable. Prose protocol where judgment is required. Measurement everywhere — but hidden from the measured, quarantined from the incentives, and only allowed to change the system through an evidence-gated, human-paced, self-expiring mutation path. It is, quite literally, a small bureaucracy — in the Weberian sense, not the pejorative one: written records, separated powers, and institutional memory that outlives any individual clerk. Whether the paperwork earns its keep is Part V's question. First: is any of this actually new?</p>
+  </div>
+</section>
+
+<!-- ================= PART IV ================= -->
+<section class="part" id="part-4">
+  <div class="prose part-head">
+    <p class="part-label">Part IV</p>
+    <h2 class="part-title">Is Any of This New?</h2>
+    <p class="part-dek">Lore against the memory-systems landscape: what's convergent, what's borrowed, and the four or five ideas that appear to be genuinely uncommon.</p>
+
+    <p>Agent memory in 2026 is a crowded field, and it helps to sort it into three families before placing lore in it.</p>
+
+    <p><strong>The platforms.</strong> Letta (né MemGPT) gives agents self-editing "memory blocks" in context plus vector-searched archival storage, and lately a second <em>sleep-time agent</em> that consolidates memory during idle periods. Mem0 runs an automatic extraction pipeline — an LLM distills facts from conversation, then emits ADD/UPDATE/DELETE resolutions against the existing store. Zep's Graphiti builds temporal knowledge graphs where contradicted facts are date-invalidated rather than deleted, with hybrid (embedding + BM25 + graph) retrieval and no LLM calls at query time. LangMem ships memory <em>primitives</em> — semantic/episodic/procedural types over LangGraph storage — and leaves policy to you.</p>
+
+    <p><strong>The built-ins.</strong> CLAUDE.md and AGENTS.md files: load-everything instruction memory, no retrieval, no verification. Claude Code's auto-memory (2026) has the agent write its own notes to a per-project directory with an index loaded each session and periodic consolidation. Codex grew an equivalent. Cursor shipped auto-extracted "Memories" in mid-2025 and <em>removed the feature</em> months later, telling users to export to rules files — the clearest public signal so far that auto-extracted conversational memory tends to be too noisy to justify its context cost.</p>
+
+    <p><strong>The research thread.</strong> Generative Agents' memory stream with reflection (2023), Reflexion's verbal self-critique buffers, Voyager's skill library, A-MEM's Zettelkasten notes with LLM-generated links, ReasoningBank's distilled strategy items, and — most relevant here — the self-improving-context work: DSPy/GEPA's reflective prompt evolution, and ACE's finding that monolithic rewriting of an agent's context causes collapse, fixed by itemized delta updates.</p>
+
+    <p>Here's the comparison in one table, then the honest accounting.</p>
+  </div>
+
+  <div class="instrument">
+    <div class="panel">
+      <p class="panel-label">Instrument · design matrix — lore vs. the field</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>System</th><th>Substrate</th><th>Retrieval</th><th>Write policy</th><th>Verification</th><th>Self-improvement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="rowhead">lore</td><td>Markdown files + append-only JSONL ledgers, per repo</td><td>BM25 (FTS5) × trust weight, altitude-filtered; embeddings optional</td><td>Gated, sparse (1–3/session); demand-led mining of retrieval misses</td><td><span class="chip ok">core</span> falsifiers, trust ledger, calibrated judges, drift sweeps</td><td>Evidence-gated template evolution w/ sunset clauses &amp; A/B by version hash</td></tr>
+            <tr><td class="rowhead">CLAUDE.md / AGENTS.md</td><td>One markdown file (hierarchy)</td><td>None — loads wholesale</td><td>Manual</td><td>None</td><td>None</td></tr>
+            <tr><td class="rowhead">Claude Code auto-memory</td><td>Per-project notes dir + index</td><td>Index always; topic files on demand</td><td>Automatic, agent-judged</td><td>None (docs: "context, not enforced configuration")</td><td>Periodic consolidation</td></tr>
+            <tr><td class="rowhead">claude-mem</td><td>SQLite, compressed observations</td><td>FTS5 lexical</td><td>Automatic, every session</td><td>None</td><td>None</td></tr>
+            <tr><td class="rowhead">Letta / MemGPT</td><td>In-context blocks + vector archival</td><td>Embedding search</td><td>Agent self-editing tool calls</td><td>None (sleep-time agent rewrites, doesn't verify)</td><td>Sleep-time consolidation</td></tr>
+            <tr><td class="rowhead">Mem0</td><td>Vector store (+ optional graph)</td><td>Embedding (+ graph traversal)</td><td>Automatic extraction, ADD/UPDATE/DELETE</td><td>LLM conflict detection at write</td><td>None</td></tr>
+            <tr><td class="rowhead">Zep / Graphiti</td><td>Temporal knowledge graph</td><td>Hybrid: embedding + BM25 + graph, no LLM at query</td><td>Automatic entity/relation extraction</td><td><span class="chip plain">partial</span> bitemporal invalidation of contradicted edges</td><td>None</td></tr>
+            <tr><td class="rowhead">LangMem</td><td>Pluggable (LangGraph store)</td><td>Embedding</td><td>Hot-path tools + background consolidation</td><td>None (left to developer)</td><td>Prompt-optimizer utilities</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="panel-caption">"Verification" = does the system have a first-class mechanism for discovering that a stored memory is wrong, beyond overwrite-on-conflict. It's the emptiest column in the field, and the one lore is organized around.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>What isn't novel</h3>
+
+    <p>Be clear-eyed first. Markdown-files-as-memory is the community default (basic-memory, a dozen MCP servers, auto-memory itself). Hook-driven capture and session-start injection is exactly claude-mem's architecture. BM25 over SQLite FTS5 is claude-mem's retrieval too. Categories like <em>gotchas</em> and <em>conventions</em> are folk taxonomy. Two-tier capture-then-organize mirrors every inbox system since GTD. Multi-agent spec/implement pipelines are 2025-era standard practice. If you skim lore's directory listing, nothing looks new; the novelty is concentrated in the governance layer, which doesn't show up in a directory listing.</p>
+
+    <h3>What appears genuinely uncommon</h3>
+
+    <ol>
+      <li><strong>Falsifiers as a first-class field.</strong> Requiring structured claims to name the condition under which they die — and anchoring them to file/line/snippet-hash so drift is mechanically detectable — imports Popper into agent memory. Zep's bitemporal invalidation is the nearest relative, but it's passive (contradiction discovered at ingest); lore's falsifiers are <em>active</em> — they define a check that sweeps and agents can run. I know of no mainstream system that does this.</li>
+      <li><strong>A reputation economy for memories.</strong> The trust ledger — append-only verification events, one published pure fold, asymmetric weights, saturation, and <em>never storing the score</em> — treats each memory like a scientific claim with a citation record. Retrieval multiplying lexical relevance by earned trust is a quietly excellent idea: wrong entries sink gradually and recover if re-verified, with full audit trail. Nothing in the platform family has an analog.</li>
+      <li><strong>Measurement isolation.</strong> The rule that agents never see their own scores, plus the off-band routing of incentive-hazard signals, is an anti-Goodhart architecture for self-improving agent systems. The RL community knows this problem as reward hacking; the agent-memory community mostly hasn't noticed it yet. Lore not only noticed, it wrote the invariant down, audited the non-consumers, and documented <em>why</em> each signal is kept off-band.</li>
+      <li><strong>Demand-led capture.</strong> Every other system decides what to remember at <em>write time</em>, by salience guessing. Lore additionally mines the previous session's transcript for retrieval <em>misses</em> — searches that returned nothing, followed by the agent laboriously re-deriving the answer with grep and file reads — and turns those into capture candidates. Writing memory where demand was observed, rather than where salience was guessed, inverts the standard pipeline. This is the idea I'd most expect to see cited in a paper someday.</li>
+      <li><strong>Altitude-typed retrieval.</strong> Scale declaration — <em>refusing</em> to search until the caller states whether it wants implementation detail or architectural principle, on the argument that off-altitude context is actively harmful — has no counterpart I can find. Hierarchical memory exists (GraphRAG communities, A-MEM networks), but supply-side hierarchy is different from demand-side declaration.</li>
+      <li><strong>Evolution under discipline.</strong> GEPA and ACE evolve prompts from execution feedback, so the loop itself is convergent with published research — lore's contribution is the governance: citation-gated mutations, two-run human-paced dampers, sunset clauses on additions, and version-hash A/B accounting. ACE's "incremental delta updates beat monolithic rewrites" finding is independently mirrored in lore's append-and-supersede posture, which is a nice case of convergent evolution.</li>
+    </ol>
+
+    <p>One more thing deserves the word, though it's engineering rather than science: the <strong>capability-cell adapter model</strong> — four support levels per capability per harness, dated evidence for every cell, skills that degrade along documented ladders. As multi-harness agent tooling proliferates, someone will reinvent this worse.</p>
+
+    <p>The overall pattern: lore's storage and retrieval are deliberately boring; its epistemology is where the innovation lives. Every other system asks "how do we remember more, better?" Lore asks "how do we keep what we remember <em>honest</em>?" — and builds provenance, falsification, reputation, quarantined measurement, and disciplined self-modification around that question. Whether all that apparatus pays for itself is the last part's business.</p>
+  </div>
+</section>
+
+<!-- ================= PART V ================= -->
+<section class="part" id="part-5">
+  <div class="prose part-head">
+    <p class="part-label">Part V</p>
+    <h2 class="part-title">What Could Be Better</h2>
+    <p class="part-dek">An honest critique — complexity, drift, retrieval, enforcement gaps, and the evidence problem — and what lore's design suggests about agent memory in general.</p>
+
+    <p>Everything in this part is offered in the spirit lore itself asks for: claims with reasons, checkable against the code.</p>
+
+    <h3>1. The complexity bill is real, and it's paid in context</h3>
+
+    <p>Lore's deepest tension is that it spends the very resource it exists to conserve. The retro skill is 852 lines. The CLAUDE.md protocol fragments consume thousands of tokens in <em>every</em> session, including trivial ones. The ontology — packets, scorecards, trust events, evidence tiers, sessions, ceremonies, arcs, ledgers — is the vocabulary of a ten-person platform team, maintained and executed by LLMs whose instruction-following degrades with exactly this kind of length. A system whose thesis is "models don't reliably follow long prose" has, as its main interface, very long prose. The mitigations exist (verbs validate what prose requests; hard gates catch the worst), but the honest question is whether a system one-third this size would deliver two-thirds the value. My guess is yes. The counterargument — that the ceremony exists to generate <em>evidence</em>, and evidence is what lets the system shrink itself safely via retro/evolve — is elegant, but only if the loop actually runs often enough to pay rent.</p>
+
+    <h3>2. The system doesn't audit its own instructions</h3>
+
+    <p>The sharpest concrete finding in this investigation: lore's installed protocol text still tells every agent that "a Stop hook evaluates every session for uncaptured discoveries." The Stop hook was retired in May 2026. The falsifier machinery — drift sweeps, contradiction gates, status fields — covers knowledge <em>entries</em>, but the protocol fragments and skill texts are plain markdown with no provenance footers, no falsifiers, and evidently no sweep. The fix is almost poetic: eat the dogfood one bowl deeper. Give every protocol claim that names a mechanism ("a Stop hook evaluates…", "a PreToolUse hook blocks…") an anchor to the code that implements it, and run the existing drift sweep over the instructions themselves. The system already owns every tool this requires.</p>
+
+    <h3>3. Retrieval is the least ambitious layer</h3>
+
+    <p>Deliberately boring, as Part IV said — but a few choices look more like debt than thrift. Category filing has no classifier: omit <code>--category</code> and the entry lands in <code>conventions/</code> by silent default, in a system otherwise allergic to silent anything. Scale filtering runs as a post-hoc Python pass over 3× over-fetched results rather than an indexed predicate. A multi-pool search spawns three Python processes inside a six-second hook budget. And lexical search means an agent asking about "auth" won't find the entry titled "session cookie validation" — the exact scenario the miss-miner then has to detect after the fact. Cheap wins, in order: a tiny classifier (or even the capture-time agent) assigning category; scale as an FTS5 column; hybrid retrieval on by default with the already-implemented cached MiniLM embeddings once a store crosses a few hundred entries; one long-lived search process instead of process-per-query.</p>
+
+    <h3>4. Capture enforcement regressed to vibes</h3>
+
+    <p>After the Stop hook's retirement, the write side of memory — the 4-condition gate, the 1–3 captures target — is enforced by nothing at all. The system can still <em>measure</em> capture failures after the fact (that's what the miss-miner and packet assessor do), which is the right instinct, but the loop is open: candidates surface at the next session start and rely on the agent dutifully running <code>/remember</code>. Two closures suggest themselves. First, the assessor's "missing knowledge" verdicts could auto-file provisional entries at low trust — quarantined until an agent verifies them — rather than waiting for a ceremony. Second, the sole-writer invariants that are currently social convention ("no other process may append") could become mechanical: a content-hash chain per ledger, or plain filesystem permissions, would make bypass detectable rather than merely forbidden. And the completion-report validator only fires when a report carries a template-version stamp — a legacy escape hatch that means a sufficiently old prompt bypasses the strongest gate in the system.</p>
+
+    <h3>5. Measurement-rich, evidence-poor</h3>
+
+    <p>The uncomfortable empirical observation: the knowledge stores on this machine are nearly empty — a bootstrap work item, zero mature entries, packet rows recording deliveries of nothing. The instruments are extraordinary and the data is thin. That's the normal state of a young system observed mid-construction (and other machines may hold real stores), but it points at the real epistemic risk: <strong>lore has never proven that lore works</strong>. The apparatus for proving it — packets, matched-task graduation experiments with control arms, template A/B by version hash, an eight-dimension self-test — is all built, which is more than any competitor can say. But until those experiments run at volume, the 4-condition gate, the trust weights (why is a contradiction exactly −2.0?), and the scale taxonomy are well-reasoned priors, not results. The single most valuable next artifact isn't a feature; it's a number: "sessions with lore resolve issues N% faster / with M% fewer re-derivations than sessions without."</p>
+
+    <h3>6. Memory that doesn't travel</h3>
+
+    <p>Knowledge lives in <code>~/.lore/</code>, keyed by git remote — per-machine, per-user. Two engineers using lore on the same repo build two divergent stores, and a fresh laptop starts amnesiac again. The single-writer, append-only, files-only design is practically begging for a sync layer (the store is a CRDT-shaped problem), or simply an opt-in in-repo mode where the commons rides along in version control and arrives with <code>git clone</code>. Team memory, with per-claim provenance and trust — who verified this, on which branch — is where this design would get genuinely interesting, and none of the big platforms can offer it in auditable form.</p>
+
+    <hr class="sep">
+
+    <h3>What this says about agent memory in general</h3>
+
+    <p>Zoom out from lore and the field has three unsolved problems, and lore is a useful lens on each precisely because it's the system that took them most seriously.</p>
+
+    <p><strong>The write problem.</strong> When should an agent remember something? Salience-at-write-time is a guess, and the guessers are miscalibrated: capture-everything systems (claude-mem, Mem0) drown in pollution, which is plausibly why Cursor pulled Memories entirely. Lore's two answers — gate hard at write time, then mine <em>observed demand</em> for what the gate missed — are the right shape, and the demand-led half deserves wider adoption: the best signal for what's worth remembering is what an agent had to re-derive.</p>
+
+    <p><strong>The staleness problem.</strong> A wrong memory retrieved confidently is worse than no memory; the literature keeps finding that stale-but-relevant entries are the hardest failure. Zep timestamps facts; everyone else mostly overwrites and hopes. Lore's package — provenance to a commit, falsifiers that define death conditions, trust that decays on contradiction, entries that sink in ranking rather than vanish — is the most complete answer anyone has shipped, and its cost profile (append-only ledgers, one pure fold, no LLM at read time) is modest. If one lore idea escapes into the mainstream, it should be this one.</p>
+
+    <p><strong>The adherence problem.</strong> Memory is advice, and models take advice probabilistically. The field's honest state is that nobody can make an agent <em>reliably act</em> on what it knows; even Anthropic's docs describe memory as "context, not enforced configuration." Lore's contribution is a taxonomy proven in its own code: block mechanically where checks are cheap and data becomes durable; persuade where judgment is required; measure everything else, and keep the measurements away from the measured. That last clause is the one the coming wave of self-improving agent systems will most need and least want to hear.</p>
+
+    <p>The meta-lesson I take from reading this codebase is that agent memory is not a storage problem — vector databases solved storage years ago — but an <em>epistemology</em> problem: what does this system believe, on what evidence, and what would change its mind? Lore is what happens when someone designs for those questions from the start: memories with citations, reputations, and death conditions; instruments that watch the instruments. It's over-built the way a first cathedral is over-built, and its docs have already drifted once, and it has not yet proven its own value — its own retros would say all of this, which is rather the point. The bet underneath it all is that as models get smarter, the scarce resource isn't intelligence but <em>trustworthy accumulated context</em> — and that bet looks better every year.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  /* ---------- part navigation ---------- */
+  var parts = Array.prototype.slice.call(document.querySelectorAll('section.part'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.partnav button'));
+  var titles = {
+    1: 'I · The Amnesiac Machine',
+    2: 'II · The Harness',
+    3: 'III · Trust, but Verify',
+    4: 'IV · Is Any of This New?',
+    5: 'V · What Could Be Better'
+  };
+
+  function show(n, scroll) {
+    n = Math.max(1, Math.min(5, n));
+    parts.forEach(function (s) { s.classList.toggle('active', s.id === 'part-' + n); });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.part == n)); });
+    if (history.replaceState) history.replaceState(null, '', '#part-' + n);
+    if (scroll !== false) window.scrollTo(0, 0);
+    current = n;
+  }
+  var current = 1;
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(parseInt(t.dataset.part, 10)); });
+  });
+
+  /* footer prev/next links */
+  parts.forEach(function (s, i) {
+    var n = i + 1;
+    var foot = document.createElement('div');
+    foot.className = 'part-footer';
+    var html = '';
+    if (n > 1) html += '<a href="#part-' + (n - 1) + '" data-go="' + (n - 1) + '"><span>← previous</span>' + titles[n - 1] + '</a>';
+    if (n < 5) html += '<a class="next" href="#part-' + (n + 1) + '" data-go="' + (n + 1) + '"><span>next →</span>' + titles[n + 1] + '</a>';
+    foot.innerHTML = html;
+    s.appendChild(foot);
+    if (n === 5) {
+      var hint = document.createElement('p');
+      hint.className = 'kbd-hint';
+      hint.innerHTML = 'navigate parts with <kbd>←</kbd> <kbd>→</kbd>';
+      s.appendChild(hint);
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-go]');
+    if (a) { e.preventDefault(); show(parseInt(a.dataset.go, 10)); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  var m = location.hash.match(/part-(\d)/);
+  if (m) show(parseInt(m[1], 10), false);
+
+  /* ---------- entry anatomy ---------- */
+  var anatomyNotes = {
+    learned: ['learned', 'Capture date. Combined with confidence, this drives staleness flagging: medium/low-confidence entries older than 90 days are queued for re-verification.'],
+    conf: ['confidence', 'high / medium / low, as judged by the capturing agent. Confidence gates how aggressively staleness analysis flags the entry, and readers are told to treat low-confidence entries as hypotheses.'],
+    src: ['source', 'Which activity produced the claim — code exploration, an /implement cycle, a retro. Part of the provenance chain that lets an auditor ask "why did we ever believe this?"'],
+    files: ['related_files', 'Source anchors. These are what mechanical drift detection joins against: if the anchored file changes significantly, the claim becomes a re-verification candidate.'],
+    role: ['producer_role', 'Which agent role wrote it (worker, researcher, lead…). Capture warns if this is missing, because unattributed entries "cannot be scale-typed and degrade drift detection."'],
+    slot: ['protocol_slot', 'Where in a protocol the capture happened (e.g. implement.task). Lets retro correlate knowledge quality with the protocol step that produced it.'],
+    tv: ['template_version', 'A 12-char hash of the prompt template running in the agent that captured this. The key to the whole evolution loop: scorecard rows citing this hash let /retro rank template versions against each other, A/B style.'],
+    scale: ['scale', 'Declared altitude — one label or two adjacent ones. implementation / subsystem / architecture / abstract. Retrieval filters on set intersection: a query declaring {architecture} will never surface this entry unless it also carried an adjacent label.'],
+    branch: ['captured_at_branch', 'Branch provenance. Always emitted, even as the literal "null" — so reconciliation can tell "field predates this schema" from "resolved to nothing." Claims observed on a feature branch may not hold on main.'],
+    sha: ['captured_at_sha', 'The commit the claim was observed at (plus a merge-base sha, elided here). This is what makes the claim falsifiable in practice: a checker can diff the anchored files between this sha and HEAD.'],
+    status: ['status', 'current / superseded / contradicted. Contradicted entries are not deleted — they sink in trust-weighted ranking and remain as history, append-and-supersede style.']
+  };
+  var anatomy = document.getElementById('anatomy');
+  var anatomyNote = document.getElementById('anatomy-note');
+  if (anatomy) {
+    anatomy.addEventListener('click', function (e) {
+      var tok = e.target.closest('.tok');
+      if (!tok) return;
+      Array.prototype.forEach.call(anatomy.querySelectorAll('.tok'), function (t) { t.classList.toggle('on', t === tok); });
+      var n = anatomyNotes[tok.dataset.n];
+      if (n) anatomyNote.innerHTML = '<span class="nt">' + n[0] + '</span>' + n[1];
+    });
+  }
+
+  /* ---------- budget bar ---------- */
+  var segs = [
+    { label: 'signals', pct: 5, c: 'var(--soft)', d: 'pending captures, inbox counts' },
+    { label: 'compact index', pct: 12, c: 'var(--faint)', d: 'always ships, not charged to budget' },
+    { label: 'direct-resolve backlinks', pct: 33, c: 'var(--accent)', d: 'full text of entries named by branch/work-item signal' },
+    { label: 'relevance search — full', pct: 34, c: 'color-mix(in srgb, var(--accent) 55%, var(--paper))', d: 'budget_search tier 1: whole entries until budget exhausts' },
+    { label: 'titles only', pct: 16, c: 'color-mix(in srgb, var(--accent) 25%, var(--paper))', d: 'tier 2: the rest degrade to titles' }
+  ];
+  var bar = document.getElementById('budget-bar');
+  var leg = document.getElementById('budget-legend');
+  if (bar) {
+    segs.forEach(function (s) {
+      var d = document.createElement('div');
+      d.className = 'seg';
+      d.style.width = s.pct + '%';
+      d.style.background = s.c;
+      if (s.pct >= 12) d.textContent = s.label;
+      bar.appendChild(d);
+      var l = document.createElement('span');
+      l.innerHTML = '<span class="sw" style="background:' + s.c + '"></span>' + s.label + ' — ' + s.d;
+      leg.appendChild(l);
+    });
+  }
+
+  /* ---------- audit loop ---------- */
+  var loopNodes = [
+    { n: 'capture', s: 'gated insights', t: 'Capture', d: 'Agents file gated insights via <code>lore capture</code> — one markdown file per claim, provenance footer stamped. Workers additionally emit file-anchored Tier-2 evidence rows during tasks; surviving candidates are promoted to the commons by calibrated judges.', r: 'reads: the session itself', w: 'writes: knowledge entries, task-claims.jsonl' },
+    { n: 'store', s: 'the commons', t: 'Store', d: 'The per-repo knowledge directory: category dirs, manifest, FTS5 index, trust ledger, threads, work items. Four substrates, one sanctioned writer each. Everything is a file; everything has provenance.', r: 'reads: capture output', w: 'writes: _manifest.json, .pk_search.db, _trust/' },
+    { n: 'deliver', s: 'inject + prefetch', t: 'Deliver', d: 'SessionStart hooks inject a budgeted knowledge block into every session; <code>lore prefetch</code> seeds every spawned subagent. Every delivery is recorded as an append-only <em>packet</em>: which entries, what render tier, what trust at that moment.', r: 'reads: store, git branch signal', w: 'writes: _packets/packets.jsonl' },
+    { n: 'work', s: '/spec + /implement', t: 'Work', d: 'The protocol skills run the actual engineering: researcher fanout produces falsifier-carrying assertions; worker fanout implements plan tasks and reports in validated structured form. Knowledge arrives as "candidates, not answers" — workers verify against code and log held/contradicted verdicts to the trust ledger.', r: 'reads: plan.md, prefetch packets', w: 'writes: code, evidence logs, trust events, completion reports' },
+    { n: 'assess', s: 'packets judged', t: 'Assess', d: 'After a session ends, the packet assessor reads the transcript and files verdicts per delivery: unused / harmful / missing / bypassed. In parallel, the miss-miner joins failed <code>lore search</code> calls against subsequent grep-and-rederive activity to produce capture candidates — memory written where demand was observed.', r: 'reads: transcripts, retrieval log, packets', w: 'writes: assessments.jsonl, _pending_captures/' },
+    { n: 'retro', s: 'score the cycle', t: 'Retro', d: 'Scores how the <em>system</em> performed across the cycle — delivery quality, gaps, settlement health — and issues a non-compensatory pass/weak/fail verdict per template version. Strictly read-only over scorecards; incentive-hazard signals are deliberately routed off the scored substrate.', r: 'reads: retro-bundle, evidence logs, rows.jsonl', w: 'writes: effectiveness journal, evolution suggestions' },
+    { n: 'evolve', s: 'mutate templates', t: 'Evolve', d: 'The only path by which the system edits its own prompts. Every mutation must cite calibrated scorecard evidence or a two-run, human-accepted failure cluster; additions carry sunset clauses; each applied edit bumps a template-version hash so the next retro can A/B it.', r: 'reads: suggestions, _current.json rollup', w: 'writes: skill & agent template files' }
+  ];
+  var loop = document.getElementById('loop');
+  var loopDetail = document.getElementById('loop-detail');
+  if (loop) {
+    loopNodes.forEach(function (nd, i) {
+      var b = document.createElement('button');
+      b.className = 'node';
+      b.innerHTML = '<span class="nn">' + nd.n + '</span><span class="ns">' + nd.s + '</span>';
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(loop.querySelectorAll('.node'), function (x) { x.classList.toggle('on', x === b); });
+        loopDetail.innerHTML = '<span class="ld-title">' + nd.t + '</span>' + nd.d +
+          '<span class="rw">' + nd.r + '<br>' + nd.w + '</span>';
+      });
+      loop.appendChild(b);
+      if (i < loopNodes.length - 1) {
+        var a = document.createElement('span');
+        a.className = 'arrow';
+        a.textContent = '→';
+        loop.appendChild(a);
+      }
+    });
+  }
+
+  /* ---------- enforcement filter ---------- */
+  var enfFilters = document.getElementById('enf-filters');
+  if (enfFilters) {
+    enfFilters.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      Array.prototype.forEach.call(enfFilters.querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      var f = b.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll('#enf-table tbody tr'), function (tr) {
+        tr.style.display = (f === 'all' || tr.dataset.k === f) ? '' : 'none';
+      });
+    });
+  }
+
+  /* ---------- trust playground ---------- */
+  var TRUST_RANK_WEIGHT = 0.3; /* illustrative rank multiplier weight */
+  var events = [
+    { k: 'verification: held', w: 1.0 },
+    { k: 'verification: contradicted', w: -2.0 },
+    { k: 'confirmation: held', w: 0.5 },
+    { k: 'confirmation: contradicted', w: -1.0 },
+    { k: 'mechanical check: pass', w: 0.25 },
+    { k: 'mechanical check: fail', w: -0.5 },
+    { k: 'adjudication: confirmed', w: 1.0 },
+    { k: 'adjudication: rejected', w: -2.0 }
+  ];
+  var ledger = [];
+  var tc = document.getElementById('trust-controls');
+  var tSig = document.getElementById('t-signal');
+  var tTrust = document.getElementById('t-trust');
+  var tMult = document.getElementById('t-mult');
+  var tNeedle = document.getElementById('t-needle');
+  var tLog = document.getElementById('t-log');
+
+  function fmt(x) { return (x >= 0 ? '+' : '') + x.toFixed(2); }
+  function renderTrust() {
+    if (!ledger.length) {
+      tSig.textContent = '—';
+      tTrust.textContent = 'unobserved';
+      tTrust.style.color = 'var(--muted)';
+      tMult.textContent = '1.00×';
+      tNeedle.style.left = '50%';
+      tLog.innerHTML = 'no ledger events yet — note that "no events" is <em>unobserved</em>, not zero-trust: the fold returns None and ranking treats it as neutral.';
+      return;
+    }
+    var s = ledger.reduce(function (a, e) { return a + e.w; }, 0);
+    var t = s / (1 + Math.abs(s));
+    tSig.textContent = fmt(s);
+    tTrust.textContent = t.toFixed(3);
+    tTrust.style.color = t > 0.05 ? 'var(--ok)' : (t < -0.05 ? 'var(--hard)' : 'var(--ink)');
+    tMult.textContent = (1 + TRUST_RANK_WEIGHT * t).toFixed(2) + '×';
+    tNeedle.style.left = (50 + t * 50) + '%';
+    tLog.textContent = 'ledger (' + ledger.length + '): ' + ledger.map(function (e) { return e.k.split(': ')[1] + ' ' + fmt(e.w); }).join(' · ');
+  }
+  if (tc) {
+    events.forEach(function (ev) {
+      var b = document.createElement('button');
+      b.className = ev.w > 0 ? 'pos' : 'neg';
+      b.innerHTML = '+ ' + ev.k + '<span class="w">weight ' + fmt(ev.w) + '</span>';
+      b.addEventListener('click', function () { ledger.push(ev); renderTrust(); });
+      tc.appendChild(b);
+    });
+    document.getElementById('t-reset').addEventListener('click', function () { ledger = []; renderTrust(); });
+    renderTrust();
+  }
+})();
+</script>
+
+</body></html>
